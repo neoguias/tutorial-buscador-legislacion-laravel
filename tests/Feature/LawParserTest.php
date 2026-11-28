@@ -11,10 +11,11 @@ use InvalidArgumentException;
 use Tests\TestCase;
 
 /**
- * El troceado del XML del BOE con bloques reales: el preámbulo y el capítulo I de la Ley de
- * Propiedad Horizontal, dos de sus artículos, su «CAPITULO III» mal etiquetado y una disposición
- * caducada, el artículo 36 y una transitoria con tabla de la LAU y el artículo 92 de la Ley de
- * Consumidores, que tiene una redacción que entra en vigor el 25 de enero de 2027.
+ * El troceado del XML del BOE con bloques reales. De la Ley de Propiedad Horizontal, el preámbulo,
+ * el capítulo I, el artículo primero, el octavo (derogado), el «CAPITULO III» mal etiquetado, una
+ * disposición adicional que caducó el 3 de enero de 2025 y la que la sustituyó, que no trae fecha
+ * de vigencia. De la LAU, el artículo 36 y una transitoria con tabla, y de la Ley de Consumidores,
+ * el artículo 92, que tiene una redacción que entra en vigor el 25 de enero de 2027.
  */
 class LawParserTest extends TestCase
 {
@@ -27,7 +28,30 @@ class LawParserTest extends TestCase
 
     public function test_it_keeps_only_the_articles_in_force(): void
     {
-        $this->assertSame(['aprimero', 'segunda', 'a36', 'dtsegunda', 'a92'], $this->articles()->keys()->all());
+        $this->assertSame(['aprimero', 'da-2', 'segunda', 'a36', 'dtsegunda', 'a92'], $this->articles()->keys()->all());
+    }
+
+    public function test_a_derogated_article_that_only_says_so_is_left_out(): void
+    {
+        $xml = file_get_contents(base_path('tests/Fixtures/boe-texto.xml'));
+
+        // El artículo octavo sigue en el XML, pero su redacción vigente solo dice «(Derogado).».
+        $this->assertStringContainsString('<bloque id="aoctavo"', $xml);
+        $this->assertArrayNotHasKey('aoctavo', $this->articles()->all());
+    }
+
+    public function test_a_wording_without_an_in_force_date_counts_from_its_publication(): void
+    {
+        // La disposición adicional primera se publicó el 3 de enero de 2025 sin fecha de vigencia.
+        $this->assertArrayHasKey('da-2', $this->articles('2025-01-03')->all());
+        $this->assertArrayNotHasKey('da-2', $this->articles('2025-01-02')->all());
+    }
+
+    public function test_a_provision_counts_until_its_expiry_date(): void
+    {
+        // La disposición adicional anterior caducó el 3 de enero de 2025: el día antes aún contaba.
+        $this->assertArrayHasKey('da', $this->articles('2025-01-02')->all());
+        $this->assertArrayNotHasKey('da', $this->articles('2025-01-03')->all());
     }
 
     public function test_it_splits_the_label_and_the_heading(): void

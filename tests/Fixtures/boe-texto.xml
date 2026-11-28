@@ -38,6 +38,21 @@
           </blockquote>
         </version>
       </bloque>
+      <bloque id="aoctavo" tipo="precepto" titulo="Artículo octavo">
+        <version id_norma="BOE-A-1960-10906" fecha_publicacion="19600723" fecha_vigencia="19600812">
+          <p class="articulo">Artículo octavo.</p>
+          <p class="parrafo">Los pisos o locales y sus anejos podrán ser objeto de división material, para formar otros más reducidos e independientes, y aumentados por agregación de otros colindantes del mismo edificio, o disminuidos por segregación de alguna parte.</p>
+          <p class="parrafo">En tales casos se requerirá, además del consentimiento de los titulares afectados, la aprobación de la junta de propietarios, a la que incumbe la fijación de las nuevas cuotas de participación para los pisos reformados con sujeción a lo dispuesto en el artículo quinto, sin alteración de las cuotas de los restantes.</p>
+        </version>
+        <version id_norma="BOE-A-2013-6938" fecha_publicacion="20130627" fecha_vigencia="20130628">
+          <p class="articulo">Artículo octavo.</p>
+          <p class="parrafo">
+            <strong>(Derogado)</strong>.</p>
+          <blockquote>
+            <p class="nota_pie">Se deroga por la disposición derogatoria única.1ª de la Ley 8/2013, de 26 de junio. <a class="refPost">Ref. BOE-A-2013-6938</a>.</p>
+          </blockquote>
+        </version>
+      </bloque>
       <bloque id="ciii" tipo="precepto" titulo="CAPITULO III">
         <version id_norma="BOE-A-1999-7858" fecha_publicacion="19990408" fecha_vigencia="19990428">
           <p class="capitulo_num">CAPÍTULO III</p>
@@ -78,6 +93,24 @@
             <p class="nota_pie">Se modifica el apartado 2 por la disposición final 1.6 de la Ley 8/2013, de 26 de junio. <a class="refPost">Ref. BOE-A-2013-6938</a>.</p>
             <p class="nota_pie">Se añade por el art. 21 de la Ley 8/1999, de 6 de abril. <a class="refPost">Ref. BOE-A-1999-7858</a>
             </p>
+          </blockquote>
+        </version>
+      </bloque>
+      <bloque id="da-2" tipo="precepto" titulo="Disposición adicional primera">
+        <version id_norma="BOE-A-2025-76" fecha_publicacion="20250103" fecha_vigencia="">
+          <p class="articulo">Disposición adicional primera.</p>
+          <p class="parrafo">1. Sin perjuicio de las disposiciones que en uso de sus competencias adopten las Comunidades Autónomas, la constitución del fondo de reserva regulado en el artículo 9.1.f) se ajustará a las siguientes reglas:</p>
+          <p class="parrafo_2">a) El fondo deberá constituirse en el momento de aprobarse por la Junta de propietarios el presupuesto ordinario de la comunidad correspondiente al ejercicio anual inmediatamente posterior a la entrada en vigor de la presente disposición.</p>
+          <p class="parrafo">Las nuevas comunidades de propietarios constituirán el fondo de reserva al aprobar su primer presupuesto ordinario.</p>
+          <p class="parrafo">b) En el momento de su constitución el fondo estará dotado con una cantidad no inferior al 2,5 por 100 del presupuesto ordinario de la comunidad. A tal efecto, los propietarios deberán efectuar previamente las aportaciones necesarias en función de su respectiva cuota de participación.</p>
+          <p class="parrafo">c) Al aprobarse el presupuesto ordinario correspondiente al ejercicio anual inmediatamente posterior a aquel en que se constituya el fondo de reserva, la dotación del mismo deberá alcanzar la cuantía mínima establecida en el artículo 9.</p>
+          <p class="parrafo">2. La dotación del fondo de reserva no podrá ser inferior, en ningún momento del ejercicio presupuestario, al mínimo legal establecido.</p>
+          <p class="parrafo">Las cantidades detraídas del fondo durante el ejercicio presupuestario para atender los gastos de las obras o actuaciones incluidas en el artículo 10 se computarán como parte integrante del mismo a efectos del cálculo de su cuantía mínima.</p>
+          <p class="parrafo">Al inicio del siguiente ejercicio presupuestario se efectuarán las aportaciones necesarias para cubrir las cantidades detraídas del fondo de reserva conforme a lo señalado en el párrafo anterior.</p>
+          <blockquote>
+            <p class="nota_pie">Se numera como primera al añadirse una segunda por la disposición final 4.3 de la Ley Orgánica 1/2025, de 2 de enero. <a class="refPost">Ref. BOE-A-2025-76#df-4</a>
+            </p>
+            <p class="nota_pie_2">Anteriormente era la disposición adicional.</p>
           </blockquote>
         </version>
       </bloque>

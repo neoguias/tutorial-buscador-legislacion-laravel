@@ -73,9 +73,9 @@ class SearchTest extends TestCase
 
         $this->assertSame('LPH', $law->short_name);
         $this->assertSame('Ley 49/1960, de 21 de julio, sobre propiedad horizontal.', $law->title);
-        $this->assertSame(5, $law->articles_count);
+        $this->assertSame(6, $law->articles_count);
         // Importar dos veces no duplica nada.
-        $this->assertSame(5, Article::query()->where('law_id', $law->id)->count());
+        $this->assertSame(6, Article::query()->where('law_id', $law->id)->count());
 
         $article = Article::find('BOE-A-1960-10906-a36');
         $this->assertSame('Fianza', $article->heading);

@@ -20,6 +20,9 @@ final class LawParser
     /** Las clases de párrafo que no son texto del precepto. */
     private const SKIPPED_CLASSES = ['articulo', 'capitulo_num', 'capitulo_tit', 'titulo_num', 'titulo_tit', 'seccion', 'firma_rey', 'firma_ministro'];
 
+    /** Lo que queda de un precepto derogado o vaciado, que no es texto que buscar. */
+    private const EMPTY_TEXTS = ['(derogado)', '(derogada)', '(suprimido)', 'sin contenido'];
+
     /**
      * @return list<array{block: string, label: string, heading: string, text: string}>
      */
@@ -35,22 +38,22 @@ final class LawParser
         $articles = [];
 
         foreach ($document->data->texto->bloque ?? [] as $block) {
-            // Solo los preceptos que siguen en vigor: los derogados traen fecha de caducidad.
-            if ((string) $block['tipo'] !== 'precepto' || isset($block['fecha_caducidad'])) {
+            if ((string) $block['tipo'] !== 'precepto' || $this->hasExpired($block, $today)) {
                 continue;
             }
 
             $version = $this->currentVersion($block, $today);
             $heading = $version?->xpath("p[@class='articulo']")[0] ?? null;
 
-            // Sin la línea «Artículo 36. Fianza.» no es un artículo, sino un título mal etiquetado.
+            // Sin la línea «Artículo 36. Fianza.» se trata de un título mal etiquetado como precepto.
             if ($heading === null) {
                 continue;
             }
 
             $text = $this->text($version);
 
-            if ($text === '') {
+            // Los artículos derogados se quedan en el texto como «(Derogado).», sin nada más.
+            if ($text === '' || in_array(mb_strtolower(rtrim($text, '.')), self::EMPTY_TEXTS, true)) {
                 continue;
             }
 
@@ -68,15 +71,29 @@ final class LawParser
     }
 
     /**
+     * Un precepto con fecha de caducidad dejó de estar en vigor ese día. Si la fecha es futura,
+     * todavía cuenta.
+     */
+    private function hasExpired(SimpleXMLElement $block, string $today): bool
+    {
+        $expiresOn = (string) ($block['fecha_caducidad'] ?? '');
+
+        return $expiresOn !== '' && $expiresOn <= $today;
+    }
+
+    /**
      * La última redacción que ya está en vigor. El BOE incluye también las que entrarán en vigor
-     * más adelante, cuando una reforma se publica con fecha de efecto futura.
+     * más adelante, cuando una reforma se publica con fecha de efecto futura. Algunas redacciones
+     * no traen fecha de vigencia, y entonces cuenta la de su publicación.
      */
     private function currentVersion(SimpleXMLElement $block, string $today): ?SimpleXMLElement
     {
         $current = null;
 
         foreach ($block->version as $version) {
-            if ((string) $version['fecha_vigencia'] <= $today) {
+            $inForceFrom = (string) $version['fecha_vigencia'] ?: (string) $version['fecha_publicacion'];
+
+            if ($inForceFrom !== '' && $inForceFrom <= $today) {
                 $current = $version;
             }
         }
