@@ -105,9 +105,9 @@ new #[Title('Buscador de legislación')] class extends Component
 
         @if ($this->results)
             <p class="text-slate-500">
-                {{ count($this->results['articles']) }} artículos en {{ $this->results['ms'] }} ms
+                {{ trans_choice(':count artículo|:count artículos', count($this->results['articles'])) }} en {{ $this->results['ms'] }} ms
                 @if ($this->results['semanticHits'] !== null)
-                    · {{ $this->results['semanticHits'] }} llegan por significado
+                    · {{ trans_choice(':count llega por significado|:count llegan por significado', $this->results['semanticHits']) }}
                 @endif
             </p>
         @endif
