@@ -128,6 +128,8 @@ class SearchTest extends TestCase
         $this->assertSame(['ET'], $onlyEt['articles']->pluck('law')->unique()->values()->all());
         // Con el filtro puesto, el recuento sigue enseñando las dos normas para poder saltar de una a otra.
         $this->assertCount(2, $onlyEt['byLaw']);
+        // Sin clave, la búsqueda es solo por palabras y los recuentos se enseñan.
+        $this->assertTrue($all['counted']);
     }
 
     public function test_with_a_key_the_index_gets_the_openai_embedder(): void

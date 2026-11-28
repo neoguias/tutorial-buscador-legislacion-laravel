@@ -36,6 +36,9 @@ new #[Title('Buscador de legislación')] class extends Component
     /**
      * Los artículos que encajan con la búsqueda, con un fragmento resaltado de cada uno, y
      * cuántos hay en cada norma.
+     *
+     * Por significado, todos los artículos se parecen algo a la pregunta y Meilisearch los
+     * cuenta todos, así que el recuento por normas solo sirve en la búsqueda por palabras.
      */
     #[Computed]
     public function results(): ?array
@@ -53,6 +56,7 @@ new #[Title('Buscador de legislación')] class extends Component
         return [
             'articles' => Article::hydrate($response['hits']),
             'byLaw' => $byLaw,
+            'counted' => ! $this->byMeaning(),
             'semanticHits' => $response['semanticHitCount'] ?? null,
             'ms' => $response['processingTimeMs'],
         ];
@@ -70,10 +74,11 @@ new #[Title('Buscador de legislación')] class extends Component
             $query->where('law', $law);
         }
 
-        if (Article::hasEmbedder()) {
+        if ($this->byMeaning()) {
             $query->semantic($this->ratio);
         }
 
+        // La respuesta en bruto, porque toArray() se deja por el camino semanticHitCount.
         return Article::index()->search($this->q, [
             ...$query->compile(),
             'attributesToHighlight' => ['text'],
@@ -81,7 +86,12 @@ new #[Title('Buscador de legislación')] class extends Component
             'cropLength' => 40,
             'highlightPreTag' => Article::MARK_START,
             'highlightPostTag' => Article::MARK_END,
-        ])->toArray();
+        ])->getRaw();
+    }
+
+    private function byMeaning(): bool
+    {
+        return Article::hasEmbedder() && $this->ratio > 0;
     }
 };
 ?>
@@ -117,7 +127,7 @@ new #[Title('Buscador de legislación')] class extends Component
         <nav class="mt-5 flex flex-wrap gap-2 text-sm" aria-label="Normas">
             <button wire:click="$set('law', '')" @class(['rounded-full border px-3 py-1', 'border-blue-800 bg-blue-800 text-white' => $law === '', 'border-slate-300 bg-white hover:border-blue-800' => $law !== ''])>Todas</button>
             @foreach ($this->results['byLaw'] as $name => $count)
-                <button wire:click="$set('law', '{{ $name }}')" wire:key="law-{{ $name }}" @class(['rounded-full border px-3 py-1', 'border-blue-800 bg-blue-800 text-white' => $law === $name, 'border-slate-300 bg-white hover:border-blue-800' => $law !== $name])>{{ $name }} · {{ $count }}</button>
+                <button wire:click="$set('law', '{{ $name }}')" wire:key="law-{{ $name }}" @class(['rounded-full border px-3 py-1', 'border-blue-800 bg-blue-800 text-white' => $law === $name, 'border-slate-300 bg-white hover:border-blue-800' => $law !== $name])>{{ $name }}@if ($this->results['counted']) · {{ $count }}@endif</button>
             @endforeach
         </nav>
 
