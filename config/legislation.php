@@ -11,10 +11,11 @@ return [
         'BOE-A-2015-11430' => 'ET',
     ],
 
-    // El modelo de OpenAI que convierte cada artículo en un vector, y cuántos bytes de su texto
-    // se le pasan. Los artículos muy largos se recortan: lo que importa es de qué tratan.
+    // El modelo de OpenAI que convierte cada artículo en un vector, y cuántos bytes de cada
+    // artículo se le pasan. Meilisearch recorta a 400 por defecto, y el más largo, el artículo 37
+    // del Estatuto de los Trabajadores, ocupa 16.131. Con 20.000 cabe entero y queda margen.
     'embedding_model' => 'text-embedding-3-small',
-    'embedding_max_bytes' => 4000,
+    'embedding_max_bytes' => 20000,
 
     // Lo que pesa la búsqueda por significado al abrir el buscador: 0 es solo por palabras y
     // 1 solo por significado.

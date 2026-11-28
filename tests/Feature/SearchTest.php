@@ -140,6 +140,8 @@ class SearchTest extends TestCase
         $this->assertSame('openAi', $embedder['source']);
         $this->assertSame('text-embedding-3-small', $embedder['model']);
         $this->assertStringContainsString('{{ doc.text }}', $embedder['documentTemplate']);
+        // Sin subir el límite, Meilisearch solo pasaría a OpenAI los primeros 400 bytes de cada artículo.
+        $this->assertSame(20000, $embedder['documentTemplateMaxBytes']);
     }
 
     public function test_hybrid_search_ranks_by_meaning_with_a_fake_embedder(): void
